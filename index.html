@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>奶娃脆捏捏 · Naiwa Crispy Squishy</title>
+  <link rel="icon" type="image/png" href="assets/img/naiwa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-flavor="caramel">
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-avatar" src="assets/img/naiwa.png" alt="奶娃" />
+        <div class="brand-text">
+          <h1>奶娃脆捏捏</h1>
+          <a class="hub-badge" href="https://nai-hub.com" target="_blank" rel="noopener noreferrer">
+            形象 & 语音来自 奶娃hub ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="stat-pill" title="累计捏捏次数">
+          <span class="stat-label">捏捏</span>
+          <span class="stat-value" id="squishCount">0</span>
+        </div>
+
+        <button class="icon-pill active" id="toggleSfx" type="button" aria-pressed="true" title="开关脆捏ASMR音效">
+          <span class="pill-icon">🔊</span>
+          <span class="pill-text">脆音</span>
+        </button>
+
+        <button class="icon-pill active" id="toggleVoice" type="button" aria-pressed="true" title="开关奶娃语音彩蛋">
+          <span class="pill-icon">🗣️</span>
+          <span class="pill-text">语音</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Squishy Stage -->
+    <main class="stage-wrap">
+      <div class="stage-card" id="stageCard">
+        <!-- Combo & Speech Bubble -->
+        <div class="hud-float">
+          <div class="combo-badge" id="comboBadge" aria-live="polite">
+            <span class="combo-num" id="comboNum">0</span>
+            <span class="combo-label">连捏!</span>
+          </div>
+          <div class="hint-chip" id="hintChip">按住揉捏 / 猛戳听咔嚓脆响 · 空格也可捏</div>
+        </div>
+
+        <div class="speech-bubble" id="speechBubble" aria-live="polite">嘟噗。</div>
+
+        <!-- Particle & Onomatopoeia Canvas -->
+        <canvas class="fx-canvas" id="fxCanvas"></canvas>
+
+        <!-- Squishy Toy Pad -->
+        <div class="toy-pad" id="toyPad" role="button" tabindex="0" aria-label="捏一捏奶娃脆捏捏">
+          <div class="coaster">
+            <div class="coaster-inner"></div>
+          </div>
+          <div class="toy-shadow" id="toyShadow"></div>
+
+          <!-- Spring-deformed Toy Wrapper -->
+          <div class="toy-rig" id="toyRig">
+            <div class="toy-body" id="toyBody">
+              <!-- Static image skin (经典奶娃 / 圆润奶蛋) -->
+              <img
+                class="toy-img"
+                id="toyImg"
+                src="assets/img/naiwa.png"
+                alt="奶娃脆捏捏"
+                draggable="false"
+              />
+
+              <!-- Animated sprite canvas skin (活蹦奶娃) -->
+              <canvas
+                class="toy-sprite hidden"
+                id="toySprite"
+                width="384"
+                height="416"
+                aria-hidden="true"
+              ></canvas>
+
+              <!-- Crispy Glaze Sheen Overlay -->
+              <div class="crispy-sheen" id="crispySheen" aria-hidden="true"></div>
+
+              <!-- Procedural Cracks Overlay -->
+              <svg class="crack-overlay" id="crackSvg" viewBox="0 0 300 320" aria-hidden="true"></svg>
+
+              <!-- Press Dent Highlight -->
+              <div class="press-dent" id="pressDent" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shell Integrity & Reglaze Bar -->
+        <div class="shell-bar-row">
+          <div class="shell-meter">
+            <div class="shell-meter-head">
+              <span class="shell-title" id="shellLabel">焦糖脆壳完整度</span>
+              <span class="shell-pct" id="shellPct">100%</span>
+            </div>
+            <div class="shell-track">
+              <div class="shell-fill" id="shellFill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <button class="reglaze-btn" id="reglazeBtn" type="button" title="快捷键 R">
+            <span class="reglaze-icon">✨</span>
+            <span>重新裹脆皮</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Dock -->
+    <footer class="controls-dock">
+      <!-- Skin Picker -->
+      <section class="control-group" aria-label="选择奶娃形象">
+        <span class="group-label">形象</span>
+        <div class="pill-group" id="skinGroup">
+          <button class="choice-pill active" type="button" data-skin="classic">
+            <img src="assets/img/naiwa.png" alt="" />
+            <span>经典奶娃</span>
+          </button>
+          <button class="choice-pill" type="button" data-skin="animated">
+            <span class="emoji-dot">🐸</span>
+            <span>活蹦奶娃</span>
+          </button>
+          <button class="choice-pill" type="button" data-skin="naidan">
+            <img src="assets/img/naidan.png" alt="" />
+            <span>圆润奶蛋</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Flavor / Crispy Coating Picker -->
+      <section class="control-group" aria-label="选择脆皮口味">
+        <span class="group-label">脆皮</span>
+        <div class="pill-group" id="flavorGroup">
+          <button class="flavor-pill active" type="button" data-flavor="caramel">
+            <span class="swatch swatch-caramel"></span>焦糖脆
+          </button>
+          <button class="flavor-pill" type="button" data-flavor="mint">
+            <span class="swatch swatch-mint"></span>薄荷冰
+          </button>
+          <button class="flavor-pill" type="button" data-flavor="berry">
+            <span class="swatch swatch-berry"></span>草莓糖
+          </button>
+          <button class="flavor-pill" type="button" data-flavor="choco">
+            <span class="swatch swatch-choco"></span>黑巧脆
+          </button>
+        </div>
+      </section>
+
+      <!-- Feel / Rebound Mode -->
+      <section class="control-group" aria-label="手感模式">
+        <span class="group-label">手感</span>
+        <div class="pill-group" id="feelGroup">
+          <button class="feel-pill active" type="button" data-feel="bouncy">Q弹回弹</button>
+          <button class="feel-pill" type="button" data-feel="slow">慢回弹</button>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
